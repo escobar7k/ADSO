@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Mis Productos</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body>
+<div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h2 style="color:#1a1a2e;">Mis Productos</h2>
+        <a th:href="@{/vendedor/productos/nuevo}" class="btn btn-primary">+ Publicar Nuevo</a>
+    </div>
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="alerta alerta-info" th:if="${#lists.isEmpty(listaProductos)}">
+        No tienes productos publicados aún.
+    </div>
+    <div class="card" th:unless="${#lists.isEmpty(listaProductos)}">
+        <table class="tabla">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Talla</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${listaProductos}">
+                <td th:text="${p.idProducto}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.talla}"></td>
+                <td>$ <span th:text="${#numbers.formatDecimal(p.precio,0,'COMMA',0,'POINT')}"></span></td>
+                <td th:text="${p.stock}"></td>
+                <td><span class="estado-badge" th:classappend="'estado-' + ${p.estado}" th:text="${p.estado}"></span></td>
+                <td>
+                    <a th:href="@{/vendedor/productos/editar/{id}(id=${p.idProducto})}" class="btn btn-warning btn-sm">✏</a>
+                    <!-- Actualizar stock con POST -->
+                    <form th:action="@{/vendedor/productos/stock}" method="post" style="display:inline;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <input type="hidden" name="idProducto" th:value="${p.idProducto}">
+                        <input type="number" name="nuevoStock" th:value="${p.stock}" style="width:55px;padding:4px;border:1px solid #ddd;border-radius:4px;" min="0">
+                        <button type="submit" class="btn btn-success btn-sm">📦</button>
+                    </form>
+                    <a th:href="@{/vendedor/productos/eliminar/{id}(id=${p.idProducto})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Eliminar?')">🗑</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <a th:href="@{/catalogo}" class="btn btn-secondary" style="margin-top:16px;">← Ver Catálogo</a>
+</div>
+<footer>GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025</footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Producto — Tienda Zapatos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card" style="max-width:650px;margin:30px auto;">
+
+        <!-- Título dinámico según si es nuevo o edición -->
+        <h2 class="card-title"
+            th:text="${producto.idProducto == null ? '👟 Publicar Nuevo Producto' : '✏ Editar Producto'}">
+        </h2>
+
+        <!-- POST /vendedor/productos/guardar -->
+        <form th:action="@{/vendedor/productos/guardar}" th:object="${producto}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <!-- ID oculto para edición -->
+            <input type="hidden" th:field="*{idProducto}">
+
+            <div class="form-group">
+                <label>Nombre del Zapato *</label>
+                <input type="text" th:field="*{nombre}" class="form-control"
+                       placeholder="Ej: Tenis Deportivos Air" required>
+                <span class="alerta alerta-error" style="padding:4px;font-size:0.8rem;"
+                      th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                    <label>Marca</label>
+                    <input type="text" th:field="*{marca}" class="form-control" placeholder="Nike, Adidas...">
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text" th:field="*{color}" class="form-control" placeholder="Blanco, Negro...">
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+                <div class="form-group">
+                    <label>Talla *</label>
+                    <select th:field="*{talla}" class="form-control" required>
+                        <option th:each="t : ${ {'35','36','37','38','39','40','41','42','43','44','45'} }"
+                                th:value="${t}" th:text="${t}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Precio (COP) *</label>
+                    <input type="number" th:field="*{precio}" class="form-control"
+                           placeholder="150000" min="0" step="1000" required>
+                </div>
+                <div class="form-group">
+                    <label>Stock *</label>
+                    <input type="number" th:field="*{stock}" class="form-control"
+                           placeholder="10" min="0" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Descripción</label>
+                <textarea th:field="*{descripcion}" class="form-control"
+                          rows="3" placeholder="Describe el producto..."></textarea>
+            </div>
+
+            <div style="display:flex;gap:12px;margin-top:8px;">
+                <button type="submit" class="btn btn-primary">
+                    <span th:text="${producto.idProducto == null ? '📤 Publicar Producto' : '💾 Guardar Cambios'}"></span>
+                </button>
+                <a th:href="@{/vendedor/productos}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+<footer>GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Pedidos — Tienda Zapatos</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body>
+<div class="container">
+    <h2 style="color:#1a1a2e;margin-bottom:20px;">📦 Historial de Pedidos</h2>
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="alerta alerta-info" th:if="${#lists.isEmpty(historial)}">No tienes pedidos registrados.</div>
+    <div class="card" th:unless="${#lists.isEmpty(historial)}">
+        <table class="tabla">
+            <thead><tr><th>#</th><th>Comprador</th><th>Total</th><th>Estado</th><th>Dirección</th><th>Fecha</th><th>Acción</th></tr></thead>
+            <tbody>
+            <tr th:each="p : ${historial}">
+                <td th:text="'#' + ${p.idPedido}"></td>
+                <td th:text="${p.nombreComprador}"></td>
+                <td style="color:#e94560;font-weight:bold;">
+                    $ <span th:text="${#numbers.formatDecimal(p.total,0,'COMMA',0,'POINT')}"></span>
+                </td>
+                <td><span th:text="${p.estado}" class="estado-badge"></span></td>
+                <td th:text="${p.direccionEnvio}"></td>
+                <td th:text="${#temporals.format(p.fechaPedido,'dd/MM/yyyy')}"></td>
+                <td>
+                    <a th:href="@{/pedidos/cancelar/{id}(id=${p.idPedido})}"
+                       th:if="${p.estado == 'PENDIENTE'}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Cancelar pedido?')">Cancelar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <a th:href="@{/pedidos/nuevo}" class="btn btn-primary" style="margin-top:16px;">+ Nuevo Pedido</a>
+</div>
+<footer>GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025</footer>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Nuevo Pedido</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body>
+<div class="container">
+    <div class="card" style="max-width:500px;margin:30px auto;">
+        <h2 class="card-title">🛒 Finalizar Compra</h2>
+        <form th:action="@{/pedidos/guardar}" th:object="${pedido}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="form-group">
+                <label>Total del Pedido (COP) *</label>
+                <input type="number" th:field="*{total}" class="form-control" placeholder="150000" min="0" step="1000" required>
+            </div>
+            <div class="form-group">
+                <label>Dirección de Envío *</label>
+                <input type="text" th:field="*{direccionEnvio}" class="form-control" placeholder="Calle, barrio, ciudad" required>
+            </div>
+            <div style="display:flex;gap:12px;">
+                <button type="submit" class="btn btn-primary">✅ Confirmar Pedido</button>
+                <a th:href="@{/catalogo}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+<footer>GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025</footer>
+</body>
+</html>

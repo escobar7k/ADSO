@@ -1,0 +1,16 @@
+ENLACE DEL REPOSITORIO — GA7-220501096-AA3-EV01
+================================================
+
+Repositorio GitHub del proyecto:
+https://github.com/escobar7k/ADSO
+
+Autores: Kevin Armando Escobar, Neyly Danelly Mendez
+Tutor: Bibiana Lysve Arias Tapias | Ciudad: Cali
+
+INSTRUCCIONES PARA SUBIR AL REPOSITORIO:
+-----------------------------------------
+   git add .
+   git commit -m "feat: GA7-220501096-AA3-EV01 - Spring Boot Tienda Zapatos"
+   git push origin main
+
+Verificar en: https://github.com/escobar7k/ADSO

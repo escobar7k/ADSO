@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+    catalogo.html — Thymeleaf
+    Catálogo de zapatos con búsqueda
+    Autores: Kevin Armando Escobar, Neyly Danelly Mendez
+-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+                xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo — Tienda Zapatos</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<!-- Navbar con Thymeleaf Security -->
+<nav class="navbar">
+    <a th:href="@{/catalogo}" class="navbar-brand">👟 Tienda Zapatos</a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/catalogo}">Catálogo</a></li>
+
+        <!-- Si NO hay sesión -->
+        <li sec:authorize="isAnonymous()">
+            <a th:href="@{/login}">Iniciar Sesión</a>
+        </li>
+        <li sec:authorize="isAnonymous()">
+            <a th:href="@{/registro}" class="btn btn-primary btn-sm">Registrarse</a>
+        </li>
+
+        <!-- Si es COMPRADOR -->
+        <li sec:authorize="hasRole('COMPRADOR')">
+            <a th:href="@{/pedidos}">Mis Pedidos</a>
+        </li>
+        <li sec:authorize="hasRole('COMPRADOR')">
+            <span class="badge-rol">COMPRADOR</span>
+        </li>
+
+        <!-- Si es VENDEDOR -->
+        <li sec:authorize="hasRole('VENDEDOR')">
+            <a th:href="@{/vendedor/productos}">Mis Productos</a>
+        </li>
+        <li sec:authorize="hasRole('VENDEDOR')">
+            <a th:href="@{/vendedor/productos/nuevo}">Publicar</a>
+        </li>
+        <li sec:authorize="hasRole('VENDEDOR')">
+            <span class="badge-rol">VENDEDOR</span>
+        </li>
+
+        <!-- Si es ADMINISTRADOR -->
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
+            <a th:href="@{/admin/usuarios}">Usuarios</a>
+        </li>
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
+            <a th:href="@{/admin/productos}">Productos</a>
+        </li>
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
+            <a th:href="@{/admin/pedidos}">Pedidos</a>
+        </li>
+        <li sec:authorize="hasRole('ADMINISTRADOR')">
+            <span class="badge-rol">ADMIN</span>
+        </li>
+
+        <!-- Botón Salir si hay sesión -->
+        <li sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit" class="btn btn-secondary btn-sm">Salir</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- Título dinámico con Thymeleaf -->
+    <h2 style="margin-bottom:20px; color:#1a1a2e;" th:text="${titulo}">Catálogo</h2>
+
+    <!-- Formulario de búsqueda GET -->
+    <form th:action="@{/catalogo/buscar}" method="get" class="buscador">
+        <input type="text" name="termino"
+               placeholder="Buscar por nombre o marca..."
+               th:value="${termino}">
+        <button type="submit" class="btn btn-primary">🔍 Buscar</button>
+        <a th:href="@{/catalogo}" class="btn btn-secondary">Ver Todo</a>
+    </form>
+
+    <!-- Mensaje si no hay productos -->
+    <div class="alerta alerta-info"
+         th:if="${#lists.isEmpty(listaProductos)}">
+        No se encontraron productos disponibles.
+    </div>
+
+    <!-- Grilla de productos con iteración Thymeleaf -->
+    <div class="grid-productos" th:unless="${#lists.isEmpty(listaProductos)}">
+        <div class="producto-card" th:each="p : ${listaProductos}">
+            <div style="font-size:3rem; margin-bottom:8px;">👟</div>
+            <h3 th:text="${p.nombre}">Nombre</h3>
+            <p class="marca" th:text="${p.marca}">Marca</p>
+            <p class="talla">
+                Talla: <span th:text="${p.talla}"></span> |
+                Color: <span th:text="${p.color ?: 'N/A'}"></span>
+            </p>
+            <p class="precio">
+                $ <span th:text="${#numbers.formatDecimal(p.precio, 0, 'COMMA', 0, 'POINT')}"></span>
+            </p>
+            <p th:style="${p.stock > 0 ? 'color:#2e7d32;font-size:0.8rem' : 'color:#b71c1c;font-size:0.8rem'}">
+                <span th:text="${p.stock > 0 ? '✔ ' + p.stock + ' pares disponibles' : '✘ Sin stock'}"></span>
+            </p>
+            <a th:href="@{/catalogo/ficha/{id}(id=${p.idProducto})}"
+               class="btn btn-primary btn-sm" style="margin-top:10px;">Ver Ficha</a>
+        </div>
+    </div>
+
+    <!-- Total de resultados -->
+    <p style="margin-top:16px; color:#888; font-size:0.88rem;"
+       th:unless="${#lists.isEmpty(listaProductos)}">
+        Total: <span th:text="${#lists.size(listaProductos)}"></span> producto(s)
+    </p>
+</div>
+
+<footer>
+    GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025
+</footer>
+</body>
+</html>

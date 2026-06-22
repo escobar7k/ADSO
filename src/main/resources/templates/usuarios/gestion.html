@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Gestión de Usuarios</title>
+<link rel="stylesheet" th:href="@{/css/estilos.css}"></head>
+<body>
+<div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h2 style="color:#1a1a2e;">👤 Gestión de Usuarios</h2>
+        <a th:href="@{/admin/usuarios/nuevo}" class="btn btn-primary">+ Nuevo Usuario</a>
+    </div>
+    <div class="alerta alerta-exito" th:if="${exito}" th:text="${exito}"></div>
+    <div class="card">
+        <table class="tabla">
+            <thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Activo</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${listaUsuarios}">
+                <td th:text="${u.idUsuario}"></td>
+                <td th:text="${u.nombreCompleto}"></td>
+                <td th:text="${u.correo}"></td>
+                <td><span class="estado-badge" th:text="${u.rol}"></span></td>
+                <td th:text="${u.activo ? '✔ Activo' : '✘ Inactivo'}"
+                    th:style="${u.activo ? 'color:#2e7d32' : 'color:#b71c1c'}"></td>
+                <td>
+                    <a th:href="@{/admin/usuarios/editar/{id}(id=${u.idUsuario})}" class="btn btn-warning btn-sm">✏ Editar</a>
+                    <a th:href="@{/admin/usuarios/desactivar/{id}(id=${u.idUsuario})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Desactivar usuario?')">🗑 Desactivar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;">
+        <a th:href="@{/admin/productos}" class="btn btn-secondary">Productos</a>
+        <a th:href="@{/admin/pedidos}" class="btn btn-secondary">Pedidos</a>
+    </div>
+</div>
+<footer>GA7-220501096-AA3-EV01 &mdash; Kevin Armando Escobar &amp; Neyly Danelly Mendez &mdash; SENA 2025</footer>
+</body>
+</html>
