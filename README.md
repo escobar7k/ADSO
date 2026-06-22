@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # GA7-220501096-AA3-EV01 — Tienda de Zapatos (Spring Boot)
 
 ## Información del Proyecto
@@ -106,3 +107,6 @@ git add .
 git commit -m "feat: GA7-220501096-AA3-EV01 - Spring Boot MVC JPA Security Thymeleaf"
 git push origin main
 ```
+=======
+# ADSO
+>>>>>>> 7ee85655babfb327c955010b9827af580be5baba
